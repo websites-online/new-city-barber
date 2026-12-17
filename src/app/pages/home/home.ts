@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, OnDestroy } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnDestroy, signal } from '@angular/core';
 @Component({
   selector: 'app-home',
   imports: [],
@@ -32,27 +32,22 @@ export class Home implements AfterViewInit, OnDestroy {
     { initials: 'NN', name: 'Nid7 Nid7', text: 'Ich bin absolut begeistert! Genau die Frisur bekommen, die ich wollte. Super Arbeit und ein starkes Ergebnis.' },
     { initials: 'MB', name: 'Max Brand', text: 'Schicker und sehr moderner Laden. Sieht sehr gut aus – klare Empfehlung!' },
   ];
-  activeReview = 0;
+  readonly activeReview = signal(0);
   paused = false;
-  private hovered = false;
-  private focused = false;
   private reviewTimer?: ReturnType<typeof setInterval>;
 
   selectReview(index: number): void {
-    this.activeReview = (index + this.reviews.length) % this.reviews.length;
+    this.activeReview.set((index + this.reviews.length) % this.reviews.length);
   }
 
   toggleReviews(): void { this.paused = !this.paused; }
-  setReviewHover(value: boolean): void { this.hovered = value; }
-  setReviewFocus(value: boolean): void { this.focused = value; }
-
   constructor(private readonly element: ElementRef<HTMLElement>) {}
 
   ngAfterViewInit(): void {
     this.paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.reviewTimer = setInterval(() => {
-      if (!this.paused && !this.hovered && !this.focused && !document.hidden) this.selectReview(this.activeReview + 1);
-    }, 6500);
+      if (!this.paused && !document.hidden) this.selectReview(this.activeReview() + 1);
+    }, 3000);
     if (!('IntersectionObserver' in window)) {
       this.element.nativeElement.querySelectorAll('.reveal').forEach((item) => item.classList.add('is-visible'));
       return;

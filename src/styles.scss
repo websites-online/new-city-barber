@@ -175,7 +175,7 @@ h1 em, h2 em { color: var(--red); font-family: var(--font-serif); font-weight: 6
 .reviews__summary .text-link { margin-top: 42px; color: var(--cream); }
 .review-slider { min-width: 0; align-self: center; }
 .review-slider__viewport { overflow: hidden; }
-.review-slider__track { display: flex; align-items: stretch; transition: transform .65s cubic-bezier(.22, 1, .36, 1); }
+.review-slider__track { display: flex; align-items: stretch; transition: transform .45s cubic-bezier(.22, 1, .36, 1); }
 .review-card { flex: 0 0 100%; min-width: 0; min-height: 260px; padding: 36px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.035); }
 .review-card__top { display: flex; align-items: center; }
 .review-card__avatar { width: 42px; height: 42px; margin-right: 13px; display: grid; place-items: center; border-radius: 50%; color: white; background: var(--red); font-size: 11px; }
