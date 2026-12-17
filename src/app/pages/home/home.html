@@ -99,12 +99,12 @@
     <a class="text-link" href="https://www.google.com/search?q=New+City+Barber+N%C3%BCrnberg+Rezensionen" target="_blank" rel="noopener">Alle Rezensionen ansehen <span aria-hidden="true">↗</span></a>
   </div>
   <div class="review-slider reveal" aria-label="Kundenstimmen" aria-roledescription="Karussell">
-    <p class="reviews__notice">Bisherige Kundenstimmen, sinngemäß wiedergegeben.</p>
+    <p class="reviews__notice">Ausgewählte Google-Rezensionen.</p>
     <div class="review-slider__viewport">
       <div class="review-slider__track" [style.transform]="'translateX(-' + (activeReview() * 100) + '%)'">
         @for (review of reviews; track review.name; let i = $index) {
           <article class="review-card" [attr.aria-hidden]="activeReview() !== i" [attr.inert]="activeReview() !== i ? '' : null" role="group" aria-roledescription="Folie" [attr.aria-label]="(i + 1) + ' von ' + reviews.length">
-            <div class="review-card__top"><span class="review-card__avatar">{{ review.initials }}</span><span><strong>{{ review.name }}</strong><small>Google Rezension</small></span><b aria-hidden="true">✦</b></div>
+            <div class="review-card__top"><span class="review-card__avatar">{{ review.initials }}</span><span><strong>{{ review.name }}</strong><small>{{ review.note }}</small></span><b aria-hidden="true">✦</b></div>
             <div class="stars stars--small" aria-label="5 von 5 Sternen">★★★★★</div>
             <p>{{ review.text }}</p>
           </article>

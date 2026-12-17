@@ -26,11 +26,15 @@ export class Home implements AfterViewInit, OnDestroy {
 
   readonly rating = '4,8';
   readonly reviewCount = 60;
-  // Bisher im Projekt hinterlegte, sinngemäß wiedergegebene Kundenstimmen.
+  // Kundenstimmen aus den vom Betreiber bereitgestellten Screenshots.
   readonly reviews = [
-    { initials: 'MK', name: 'Marius Ke', text: 'Toller Laden. Für Bart und Haare wird hier bestens gesorgt – alles nach Wunsch. Bin sehr zufrieden. Toller Preis!' },
-    { initials: 'NN', name: 'Nid7 Nid7', text: 'Ich bin absolut begeistert! Genau die Frisur bekommen, die ich wollte. Super Arbeit und ein starkes Ergebnis.' },
-    { initials: 'MB', name: 'Max Brand', text: 'Schicker und sehr moderner Laden. Sieht sehr gut aus – klare Empfehlung!' },
+    { initials: 'MB', name: 'Marco-Alexander Baier', note: 'Sinngemäß aus der angezeigten Übersetzung', text: 'Der Inhaber hat mir die Haare geschnitten und gestylt. Er ist sehr freundlich und ich bin mit dem Ergebnis sehr zufrieden. Ich denke, er wird mein neuer Stammfriseur.' },
+    { initials: 'FR', name: 'Florian Ruf', note: 'Sinngemäß aus der angezeigten Übersetzung', text: 'Heute zum ersten Mal hier. Rundum zufrieden, gutes Preis-Leistungs-Verhältnis. Ich komme gerne wieder.' },
+    { initials: 'ZF', name: 'Zenci Franky', note: 'Google Rezension', text: 'Einer der sein Handwerk definitiv beherrscht STARK !!!' },
+    { initials: 'SR', name: 'Stefan Reindl', note: 'Google Rezension', text: 'Schnell, unkompliziert, freundlich und einwandfreie Arbeit. Jederzeit wieder' },
+    { initials: 'VG', name: 'Valentina Grad', note: 'Google Rezension · Auszug', text: 'Mega Arbeit. Sehr höflich 👍🏻👍🏻👍🏻…' },
+    { initials: 'TM', name: 'Tobias Merkl', note: 'Google Rezension', text: 'Top, sehr zu empfehlen!' },
+    { initials: 'LG', name: 'LG', note: 'Google Rezension · Auszug', text: 'Danke für gute Haarschnitt…' },
   ];
   readonly activeReview = signal(0);
   paused = false;
