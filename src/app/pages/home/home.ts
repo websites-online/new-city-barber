@@ -1,5 +1,4 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy } from '@angular/core';
-
 @Component({
   selector: 'app-home',
   imports: [],
@@ -25,15 +24,35 @@ export class Home implements AfterViewInit, OnDestroy {
     { number: '10', name: 'Komplettpaket', detail: 'Das komplette New-City-Paket', price: '35 €' },
   ];
 
+  readonly rating = '4,8';
+  readonly reviewCount = 60;
+  // Bisher im Projekt hinterlegte, sinngemäß wiedergegebene Kundenstimmen.
   readonly reviews = [
-    { initials: 'MK', name: 'Marius Ke', age: 'vor 2 Monaten', text: 'Toller Laden. Für Bart und Haare wird hier bestens gesorgt – alles nach Wunsch. Bin sehr zufrieden. Toller Preis!' },
-    { initials: 'NN', name: 'Nid7 Nid7', age: 'vor einem Monat', text: 'Ich bin absolut begeistert! Genau die Frisur bekommen, die ich wollte. Super Arbeit und ein starkes Ergebnis.' },
-    { initials: 'MB', name: 'Max Brand', age: 'vor 4 Wochen', text: 'Schicker und sehr moderner Laden. Sieht sehr gut aus – klare Empfehlung!' },
+    { initials: 'MK', name: 'Marius Ke', text: 'Toller Laden. Für Bart und Haare wird hier bestens gesorgt – alles nach Wunsch. Bin sehr zufrieden. Toller Preis!' },
+    { initials: 'NN', name: 'Nid7 Nid7', text: 'Ich bin absolut begeistert! Genau die Frisur bekommen, die ich wollte. Super Arbeit und ein starkes Ergebnis.' },
+    { initials: 'MB', name: 'Max Brand', text: 'Schicker und sehr moderner Laden. Sieht sehr gut aus – klare Empfehlung!' },
   ];
+  activeReview = 0;
+  paused = false;
+  private hovered = false;
+  private focused = false;
+  private reviewTimer?: ReturnType<typeof setInterval>;
+
+  selectReview(index: number): void {
+    this.activeReview = (index + this.reviews.length) % this.reviews.length;
+  }
+
+  toggleReviews(): void { this.paused = !this.paused; }
+  setReviewHover(value: boolean): void { this.hovered = value; }
+  setReviewFocus(value: boolean): void { this.focused = value; }
 
   constructor(private readonly element: ElementRef<HTMLElement>) {}
 
   ngAfterViewInit(): void {
+    this.paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.reviewTimer = setInterval(() => {
+      if (!this.paused && !this.hovered && !this.focused && !document.hidden) this.selectReview(this.activeReview + 1);
+    }, 6500);
     if (!('IntersectionObserver' in window)) {
       this.element.nativeElement.querySelectorAll('.reveal').forEach((item) => item.classList.add('is-visible'));
       return;
@@ -56,5 +75,6 @@ export class Home implements AfterViewInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.observer?.disconnect();
+    if (this.reviewTimer) clearInterval(this.reviewTimer);
   }
 }

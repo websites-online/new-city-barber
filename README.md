@@ -37,3 +37,7 @@ https://DEIN-BENUTZERNAME.github.io/New-City-Barber/
 ## Rechtliche Seiten
 
 Impressum und Datenschutz sind im Angular-Router eingebunden und im Footer verlinkt. Für den aktuellen Stand wurden keine Register- oder Umsatzsteuer-Identifikationsnummern angegeben.
+
+## Google-Bewertungen
+
+Bewertungsdurchschnitt, Anzahl und Kundenstimmen sind in `src/app/pages/home/home.ts` statisch hinterlegt. Bei einer Aktualisierung auch das angezeigte Standdatum in `src/app/pages/home/home.html` anpassen und die Kundenstimmen anhand der Originalrezensionen prüfen.

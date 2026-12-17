@@ -13,8 +13,8 @@
   </div>
 
   <div class="hero__rating">
-    <span class="hero__rating-number">4,9</span>
-    <span><strong aria-label="5 von 5 Sternen">★★★★★</strong><small>49 Google Rezensionen</small></span>
+    <span class="hero__rating-number">{{ rating }}</span>
+    <span><strong aria-label="4,8 von 5 Sternen">★★★★★</strong><small>{{ reviewCount }} Google Rezensionen</small></span>
   </div>
   <a class="hero__scroll" href="#ueber-uns"><span>Scroll</span><i aria-hidden="true">↓</i></a>
 </section>
@@ -93,19 +93,36 @@
 <section class="reviews section" id="bewertungen">
   <div class="reviews__summary reveal">
     <p class="kicker">Stimmen aus Nürnberg</p>
-    <span class="reviews__score">4,9</span>
-    <div class="stars" aria-label="4,9 von 5 Sternen">★★★★★</div>
-    <p>Basierend auf 49 Rezensionen bei Google</p>
+    <span class="reviews__score">{{ rating }}</span>
+    <div class="stars" aria-label="4,8 von 5 Sternen">★★★★★</div>
+    <p>{{ reviewCount }} Google-Bewertungen · Stand: 17.12.2026</p>
     <a class="text-link" href="https://www.google.com/search?q=New+City+Barber+N%C3%BCrnberg+Rezensionen" target="_blank" rel="noopener">Alle Rezensionen ansehen <span aria-hidden="true">↗</span></a>
   </div>
-  <div class="review-cards reveal">
-    @for (review of reviews; track review.name) {
-      <article class="review-card">
-        <div class="review-card__top"><span class="review-card__avatar">{{ review.initials }}</span><span><strong>{{ review.name }}</strong><small>{{ review.age }}</small></span><b>G</b></div>
-        <div class="stars stars--small" aria-label="5 von 5 Sternen">★★★★★</div>
-        <p>“{{ review.text }}”</p>
-      </article>
-    }
+  <div class="review-slider reveal" aria-label="Kundenstimmen" aria-roledescription="Karussell" (mouseenter)="setReviewHover(true)" (mouseleave)="setReviewHover(false)" (focusin)="setReviewFocus(true)" (focusout)="setReviewFocus(false)">
+    <p class="reviews__notice">Bisherige Kundenstimmen, sinngemäß wiedergegeben.</p>
+    <div class="review-slider__viewport">
+      <div class="review-slider__track" [style.transform]="'translateX(-' + (activeReview * 100) + '%)'">
+        @for (review of reviews; track review.name; let i = $index) {
+          <article class="review-card" [attr.aria-hidden]="activeReview !== i" [attr.inert]="activeReview !== i ? '' : null" role="group" aria-roledescription="Folie" [attr.aria-label]="(i + 1) + ' von ' + reviews.length">
+            <div class="review-card__top"><span class="review-card__avatar">{{ review.initials }}</span><span><strong>{{ review.name }}</strong><small>Google Rezension</small></span><b aria-hidden="true">✦</b></div>
+            <div class="stars stars--small" aria-label="5 von 5 Sternen">★★★★★</div>
+            <p>{{ review.text }}</p>
+          </article>
+        }
+      </div>
+    </div>
+    <div class="review-slider__controls">
+      <div class="review-slider__dots" aria-label="Bewertung auswählen">
+        @for (review of reviews; track review.name; let i = $index) {
+          <button type="button" class="review-slider__dot" [class.is-active]="activeReview === i" [attr.aria-label]="'Bewertung ' + (i + 1) + ' anzeigen'" [attr.aria-current]="activeReview === i ? 'true' : null" (click)="selectReview(i)"></button>
+        }
+      </div>
+      <div class="review-slider__actions">
+        <button type="button" class="review-slider__pause" (click)="toggleReviews()" [attr.aria-label]="paused ? 'Automatischen Wechsel starten' : 'Automatischen Wechsel pausieren'">{{ paused ? 'Weiter' : 'Pause' }}</button>
+        <button type="button" class="review-slider__arrow" aria-label="Vorherige Bewertung" (click)="selectReview(activeReview - 1)">←</button>
+        <button type="button" class="review-slider__arrow" aria-label="Nächste Bewertung" (click)="selectReview(activeReview + 1)">→</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -132,6 +149,24 @@
       <span>06</span><small>Clean Finish</small>
     </figure>
   </div>
+  <div class="gallery__grid gallery__grid--more reveal">
+    <figure class="photo-placeholder photo-placeholder--gallery photo-placeholder--g1 photo-placeholder--filled">
+      <img src="images/gallery-fade-01.jpeg" alt="Moderner Haarschnitt mit weichem Übergang" loading="lazy" decoding="async" />
+      <span>07</span><small>Fresh Fade</small>
+    </figure>
+    <figure class="photo-placeholder photo-placeholder--gallery photo-placeholder--g2 photo-placeholder--filled">
+      <img src="images/gallery-fade-02.jpeg" alt="Haarschnitt mit Seitenscheitel und Fade" loading="lazy" decoding="async" />
+      <span>08</span><small>Side Part</small>
+    </figure>
+    <figure class="photo-placeholder photo-placeholder--gallery photo-placeholder--g3 photo-placeholder--filled">
+      <img src="images/gallery-fade-03.jpeg" alt="Herrenhaarschnitt mit Designlinie am Hinterkopf" loading="lazy" decoding="async" />
+      <span>09</span><small>Hair Design</small>
+    </figure>
+    <figure class="photo-placeholder photo-placeholder--gallery photo-placeholder--g4 photo-placeholder--filled">
+      <img src="images/gallery-fade-04.jpeg" alt="Herrenhaarschnitt mit sauberem Fade in der Seitenansicht" loading="lazy" decoding="async" />
+      <span>10</span><small>Clean Fade</small>
+    </figure>
+  </div>
 </section>
 
 <section class="visit section section--red" id="kontakt">
@@ -148,12 +183,11 @@
     </div>
   </div>
   <div class="visit__card reveal">
-    <div class="visit__status"><i></i><span>Heute geöffnet</span><strong>bis 19:30 Uhr*</strong></div>
+    <div class="visit__status"><span>Öffnungszeiten</span><strong>Mo–Sa: 9–20 Uhr</strong></div>
     <div class="visit__map" aria-hidden="true">
       <span class="map-line map-line--one"></span><span class="map-line map-line--two"></span><span class="map-line map-line--three"></span>
       <div class="map-pin"><span>NC</span></div><small>Maximilianstraße 43</small>
     </div>
-    <p class="visit__note">* Laut aktueller Google-Angabe. Vollständige Öffnungszeiten bitte später ergänzen.</p>
   </div>
 </section>
 
